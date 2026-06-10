@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Jurusan;
 use Illuminate\Http\Request;
+use App\Exports\JurusanExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class JurusanController extends Controller
 {
@@ -60,5 +63,17 @@ $jurusans = Jurusan::when($search, function($query, $search) {
         $jurusan->delete();
 
         return redirect()->route('jurusan.index')->with('success', 'Data Jurusan berhasil dihapus!');
+    }
+
+    public function exportExcel()
+    {
+        return Excel::download(new JurusanExport, 'jurusan.xlsx');
+    }
+
+    public function exportPdf()
+    {
+        $jurusans = Jurusan::all();
+        $pdf = Pdf::loadView('exports.jurusan_pdf', compact('jurusans'));
+        return $pdf->download('jurusan.pdf');
     }
 }

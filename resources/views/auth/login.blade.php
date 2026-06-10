@@ -91,9 +91,7 @@
                     </div>
                 </div>
                 
-                <div class="text-center mt-4 text-muted small">
-                    &copy; 2026 Sistem Akademik - Dibuat dengan Laravel oleh Salman Azhar Latision (23552011046)
-                </div>
+                
             </div>
         </div>
     </div>

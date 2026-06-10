@@ -19,8 +19,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::resource('jurusan', JurusanController::class);
+    Route::get('jurusan/export/excel', [JurusanController::class, 'exportExcel'])->name('jurusan.export.excel');
+    Route::get('jurusan/export/pdf', [JurusanController::class, 'exportPdf'])->name('jurusan.export.pdf');
     Route::resource('mahasiswa', MahasiswaController::class);
     Route::resource('matakuliah', MatakuliahController::class);
+    Route::get('matakuliah/export/excel', [MatakuliahController::class, 'exportExcel'])->name('matakuliah.export.excel');
+    Route::get('matakuliah/export/pdf', [MatakuliahController::class, 'exportPdf'])->name('matakuliah.export.pdf');
 });
 
 require __DIR__.'/auth.php';

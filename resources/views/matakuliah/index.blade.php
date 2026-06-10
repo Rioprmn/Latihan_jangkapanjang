@@ -10,7 +10,9 @@
                 <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari matakuliah..." value="{{ $search ?? '' }}">
                 <button type="submit" class="btn btn-outline-primary btn-sm ms-1">Cari</button>
             </form>
-            <a href="{{ route('matakuliah.create') }}" class="btn btn-primary btn-sm px-3">Tambah Data</a>
+            <a href="{{ route('matakuliah.create') }}" class="btn btn-primary btn-sm px-3 me-2">Tambah Data</a>
+            <a href="{{ route('matakuliah.export.excel') }}" class="btn btn-success btn-sm px-3 me-2">Excel</a>
+            <a href="{{ route('matakuliah.export.pdf') }}" class="btn btn-secondary btn-sm px-3">PDF</a>
         </div>
     </div>
     <div class="card-body">
